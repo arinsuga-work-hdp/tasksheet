@@ -24,7 +24,7 @@ return [
     */
 
     'company' => [
-        'version' => '3.1',
+        'version' => '3.2',
         'name' => 'Tasksheet',
         'website' => 'https://Tasksheet.com/',
         'address' => [
