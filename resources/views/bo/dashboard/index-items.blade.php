@@ -1,100 +1,22 @@
+<!-- MEETING ROOM DAN ABSENSI -->
 
 <!-- TICKET DAN ABSENSI -->
 <div class="row">
-    <div class="col-lg-5 col-sm-12">
-        <!-- small box -->
-        <div class="small-box bg-primary">
-            <div class="inner">
-                <h3>Open Ticket</h3>
-
-                <p>
-                    <div class="row">
-                        <div class="col-md-2">
-                            Incident
-                        </div>
-                        <div class="col-md-10">
-                            : {{ $viewModel->data->ticket->incident }}
-                        </div>
-                    </div>
-                </p>
-
-                <p>
-                    <div class="row">
-                        <div class="col-md-2">
-                            Request
-                        </div>
-                        <div class="col-md-10">
-                            : {{ $viewModel->data->ticket->request }}
-                        </div>
-                    </div>
-                </p>
-
-                <p>
-                    <div class="row">
-                        <div class="col-md-2">
-                            Pending
-                        </div>
-                        <div class="col-md-10">
-                            : {{ $viewModel->data->ticket->pending }}
-                        </div>
-                    </div>
-                </p>
-            </div>
-            <div class="icon">
-                <i class="fa fa-ticket"></i>
-            </div>
-        </div>
+    <div class="col-md-6 col-sm-12">
+        <!-- TICKET -->
+        @include('bo.dashboard.index-items-tickets')
     </div>
 
-    <div class="col-lg-7 col-sm-12">
-        <div class="card">
-            <div class="card-header bg-warning">
-                <h3 class="card-title">Absen Karyawan - {{ isset(Auth::user()->employee) ? Auth::user()->employee->name : '' }}</h3>
-            </div>
-
-            <div class="card-body table-responsive p-0" style="height: 300px;">
-                <table class="table table-head-fixed text-nowrap">
-                  <thead>
-                    <tr>
-                      <th>Harin</th>
-                      <th>Tanggal</th>
-                      <th>Masuk</th>
-                      <th>Pulang</th>
-                      <th>Lama</th>
-                      <th>Lembur</th>
-                      <th>Catatan</th>
-                      <th>Keterangan</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-
-                    @if (isset(Auth::user()->employee))
-
-                        @foreach ($viewModel->data->absensi as $no => $item)
-                        <tr>
-                            <td>{{ $item->hari }}</td>
-                            <td>{{ $item->tanggal }}</td>
-                            <td class="text-center">{{ $item->masuk }}</td>
-                            <td class="text-center">{{ $item->keluar }}</td>
-                            <td class="text-center">{{ $item->lama }}</td>
-                            <td class="text-center">{{ $item->lembur }}</td>
-                            <td>{{ $item->catatan }}</td>
-                            <td>{{ $item->keterangan }}</td>
-                        </tr>
-                        @endforeach
-                    @else
-                        <tr><td class="text-center" colspan="8">Data not available</td></tr>
-                    @endif
-                    
-                  </tbody>
-                </table>
-            </div>
-        </div>
+    <div class="col-md-6 col-sm-12">
+        <!-- ABSENSI -->
+        @include('bo.dashboard.index-items-absen')
     </div>
 </div>
 
+<br>
+
 <!-- MY TASK -->
-<div class="row" style="height: ">
+<div class="row">
     <div class="col-lg-12 col-sm-12">
         <div class="card">
             <div class="card-header bg-info">

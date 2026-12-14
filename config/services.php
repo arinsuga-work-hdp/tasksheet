@@ -34,4 +34,8 @@ return [
         'secret' => env('SPARKPOST_SECRET'),
     ],
 
+    'meetroom' => [
+        'url' => env('MEETROOM_URL'),
+    ],
+
 ];

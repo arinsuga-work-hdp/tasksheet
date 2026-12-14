@@ -3,6 +3,8 @@
 namespace Arins\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\HttpFactory;
 //Repositories
 use Arins\Repositories\BaseRepository;
 use Arins\A0\Repositories\A0\A0Repository;
@@ -34,6 +36,7 @@ use Arins\Repositories\Technician\TechnicianRepository;
 use Arins\Repositories\Absensi\AbsensiRepository;
 use Arins\Repositories\UserabsensiView\UserabsensiViewRepository;
 
+use Arins\Repositories\Roomorder\RoomorderRepository;
 
 
 //Models
@@ -63,6 +66,10 @@ use Arins\Models\Subdept;
 
 use Arins\Models\Absensi;
 use Arins\Models\UserabsensiView;
+
+// APIS Arins
+use Arins\Apis\Roomorder;
+
 
 //todo
 use Arins\Models\Gender;
@@ -353,6 +360,19 @@ class RepositoryServiceProvider extends ServiceProvider
             {
                 $model = new UserabsensiView();
                 $modelRepository = new UserabsensiViewRepository($model);
+                return $modelRepository;
+            }
+        );
+
+        //Roomorder
+        $this->app->bind(
+            'Arins\Repositories\Roomorder\RoomorderRepositoryInterface',
+            function()
+            {
+                $client = $this->app->make(Client::class);
+                $requestFactory = $this->app->make(HttpFactory::class);
+                $model = new Roomorder($client, $requestFactory);
+                $modelRepository = new RoomorderRepository($model);
                 return $modelRepository;
             }
         );

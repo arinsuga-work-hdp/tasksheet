@@ -12,6 +12,7 @@ use Arins\Repositories\Activity\ActivityRepositoryInterface;
 use Arins\Repositories\ActivityView\ActivityViewRepositoryInterface;
 use Arins\Repositories\ActivityViewjoin\ActivityViewjoinRepositoryInterface;
 use Arins\Repositories\UserabsensiView\UserabsensiViewRepositoryInterface;
+use Arins\Repositories\Roomorder\RoomorderRepositoryInterface;
 
 use Arins\Facades\Response;
 use Arins\Facades\Filex;
@@ -27,6 +28,7 @@ class DashboardController extends Controller
     protected $dataActivitytype;
     protected $dataModel;
     protected $validateFields;
+    protected $dataRoomorder, $dataRoomorderDashboard;
 
 
     /**
@@ -40,7 +42,8 @@ class DashboardController extends Controller
                                 ActivityViewRepositoryInterface $parDataView,
                                 ActivityViewjoinRepositoryInterface $parDataViewjoin,
                                 ActivitytypeRepositoryInterface $parActivitytype,
-                                UserabsensiViewRepositoryInterface $parDataAbsensiView)
+                                UserabsensiViewRepositoryInterface $parDataAbsensiView,
+                                RoomorderRepositoryInterface $parDataRoomorder)
     {
         $this->middleware('auth.admin');
         $this->middleware('is.admin');
@@ -52,6 +55,7 @@ class DashboardController extends Controller
         $this->dataViewjoin = $parDataViewjoin;
         $this->dataActivitytype = $parActivitytype;
         $this->dataAbsensiView = $parDataAbsensiView;
+        $this->dataRoomorder = $parDataRoomorder;
         $this->validateFields = [
             //code array here...
             'startdt' => 'required',
@@ -73,6 +77,7 @@ class DashboardController extends Controller
      */
     public function index()
     {
+
         $user = Auth::user();
 
         $userId = Auth::user()->id;
@@ -110,6 +115,8 @@ class DashboardController extends Controller
 
         $absensi = json_decode(json_encode($absensiTemp));
 
+        $this->dataRoomorderDashboard = $this->dataRoomorder->getDashboardData();
+
         $viewModel = Response::viewModel([
             'ticket' => [
                             'incident' => $incident,
@@ -119,7 +126,10 @@ class DashboardController extends Controller
             'mytask' => $mytask,
             'project' => $project,
             'absensi' => $absensi,
+            'dataRoomorderDashboard' => $this->dataRoomorderDashboard,
         ]);
+
+        return dd($viewModel);
 
         return view($this->sViewRoot.'.index',
         ['viewModel' => $viewModel, 'year' => $year, 'month' => $month, 'monthText' => $monthText]);
