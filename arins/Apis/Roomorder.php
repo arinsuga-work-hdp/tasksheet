@@ -2,8 +2,8 @@
 
 namespace Arins\Apis;
 
-use Psr\Http\Client\ClientInterface;
-use Psr\Http\Message\RequestFactoryInterface;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\HttpFactory;
 use RuntimeException;
 use UnexpectedValueException;
 
@@ -13,7 +13,7 @@ class Roomorder implements RoomorderInterface
     protected $requestFactory;
     protected $endpoint;
 
-    public function __construct(ClientInterface $client, RequestFactoryInterface $requestFactory)
+    public function __construct(Client $client, HttpFactory $requestFactory)
     {
         $endpoint = config('services.meetroom.url');
         if (!is_string($endpoint) || trim($endpoint) === '') {
