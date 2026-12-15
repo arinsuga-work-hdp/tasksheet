@@ -1,12 +1,68 @@
+<!-- TICKET -->
+<div class="row">
+    <div class="col-md-12 col-sm-12">
+        <!-- TICKET -->
+        <div class="card h-100">
+            <div class="card-header border-1 bg-primary">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title">Open Ticket</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">@include('bo.dashboard.index-items-tickets')</div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<br>
+
 <!-- MEETING ROOM DAN ABSENSI -->
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <!-- MEETING ROOM TODAY -->
+        <div class="card h-100">
+            <div class="card-header border-1 bg-danger">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title">Meeting Room - Hari Ini</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">@include('bo.dashboard.index-items-meetorder-today')</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-sm-12">
+        <!-- MEETING ROOM TOMORROW -->
+        <div class="card h-100">
+            <div class="card-header border-1 bg-warning">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title">Meeting Room - Besok / Senin</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">@include('bo.dashboard.index-items-meetorder-tomorrow')</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br>
 
 <!-- TICKET DAN ABSENSI -->
 <div class="row">
     <div class="col-md-6 col-sm-12">
-        <!-- TICKET -->
-        @include('bo.dashboard.index-items-tickets')
+        <!-- ABSENSI -->
+        @include('bo.dashboard.index-items-task')
     </div>
-
     <div class="col-md-6 col-sm-12">
         <!-- ABSENSI -->
         @include('bo.dashboard.index-items-absen')

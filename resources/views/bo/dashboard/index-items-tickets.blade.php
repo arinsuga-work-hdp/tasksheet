@@ -1,43 +1,39 @@
 <!-- TICKETS -->
-<!-- small box -->
-<div class="small-box bg-primary h-100">
-    <div class="inner">
-        <h3>Open Ticket</h3>
+<div class="row">
+    <div class="col-md-4 col-sm-12">
+        <!-- INCIDENT -->
+        <div class="info-box">
+            <span class="info-box-icon bg-danger"><i class="fa fa-exclamation-triangle"></i></span>
 
-        <p>
-            <div class="row">
-                <div class="col-md-2">
-                    Incident
-                </div>
-                <div class="col-md-10">
-                    : {{ $viewModel->data->ticket->incident }}
-                </div>
+            <div class="info-box-content">
+            <span class="info-box-text">incident</span>
+            <span class="info-box-number">{{ $viewModel->data->ticket->incident ?? 0 }}</span>
             </div>
-        </p>
-
-        <p>
-            <div class="row">
-                <div class="col-md-2">
-                    Request
-                </div>
-                <div class="col-md-10">
-                    : {{ $viewModel->data->ticket->request }}
-                </div>
-            </div>
-        </p>
-
-        <p>
-            <div class="row">
-                <div class="col-md-2">
-                    Pending
-                </div>
-                <div class="col-md-10">
-                    : {{ $viewModel->data->ticket->pending }}
-                </div>
-            </div>
-        </p>
+            <!-- /.info-box-content -->
+        </div> <!-- /.info-box -->        
     </div>
-    <div class="icon">
-        <i class="fa fa-ticket"></i>
+    <div class="col-md-4 col-sm-12">
+        <!-- REQUEST -->
+        <div class="info-box">
+            <span class="info-box-icon bg-success"><i class="fa fa-comments"></i></span>
+
+            <div class="info-box-content">
+            <span class="info-box-text">request</span>
+            <span class="info-box-number">{{ $viewModel->data->ticket->request ?? 0 }}</span>
+            </div>
+            <!-- /.info-box-content -->
+        </div> <!-- /.info-box -->        
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <!-- PENDING -->
+        <div class="info-box">
+            <span class="info-box-icon bg-warning"><i class="fa fa-pause"></i></span>
+
+            <div class="info-box-content">
+            <span class="info-box-text">pending</span>
+            <span class="info-box-number">{{ $viewModel->data->ticket->pending ?? 0 }}</span>
+            </div>
+            <!-- /.info-box-content -->
+        </div> <!-- /.info-box -->        
     </div>
 </div>

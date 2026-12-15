@@ -129,7 +129,7 @@ class DashboardController extends Controller
             'dataRoomorderDashboard' => $this->dataRoomorderDashboard,
         ]);
 
-        return dd($viewModel);
+        // return dd($viewModel);
 
         return view($this->sViewRoot.'.index',
         ['viewModel' => $viewModel, 'year' => $year, 'month' => $month, 'monthText' => $monthText]);

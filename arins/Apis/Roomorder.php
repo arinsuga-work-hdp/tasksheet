@@ -27,10 +27,9 @@ class Roomorder implements RoomorderInterface
 
     public function getDashboardData()
     {
+        // $request = $this->requestFactory->createRequest('GET', $this->endpoint);
         $request = $this->requestFactory->createRequest('GET', $this->endpoint);
         $response = $this->client->sendRequest($request);
-
-        return $response;
 
         if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
             throw new RuntimeException(
@@ -48,20 +47,6 @@ class Roomorder implements RoomorderInterface
         }
 
         return $data;
-    }
-    public function byTodayOrderByIdAndStartdt($id=null, $take=null)
-    {
-        return '';
-    }
-
-    public function byTomorrowOrderByIdAndStartdt($id=null, $take=null)
-    {
-        return '';
-    }
-
-    public function byWeekOrderByIdAndStartdt($id=null, $take=null)
-    {
-        return '';
     }
 
 }
