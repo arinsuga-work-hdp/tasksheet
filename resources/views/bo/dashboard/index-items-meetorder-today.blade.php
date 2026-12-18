@@ -25,11 +25,15 @@
                 <td>
                     @if ($item->orderstatus_id == "4")
 
-                        <div class="badge bg-orange">{{ $item->orderstatus->name }}</div>
+                        <div class="badge bg-danger">{{ $item->orderstatus->name }}</div>
 
                     @elseif ($item->orderstatus_id == "5")
 
                         <div class="badge bg-success">Done</div>
+
+                    @elseif ($item->orderstatus_id == "6")
+
+                        <div class="badge bg-warning">{{ $item->orderstatus->name }}</div>
 
                     @else
                         {{ $item->orderstatus->name }}
