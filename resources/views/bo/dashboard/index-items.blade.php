@@ -30,7 +30,7 @@
                     <h3 class="card-title">Meeting Room - Hari Ini</h3>
                 </div>
             </div>
-            <div class="card-body">
+            <div class="card-body table-responsive p-0" style="height: 300px;">
                 <div class="row">
                     <div class="col-md-12">@include('bo.dashboard.index-items-meetorder-today')</div>
                 </div>
@@ -46,7 +46,7 @@
                     <h3 class="card-title">Meeting Room - Besok / Senin</h3>
                 </div>
             </div>
-            <div class="card-body">
+            <div class="card-body table-responsive p-0" style="height: 300px;">
                 <div class="row">
                     <div class="col-md-12">@include('bo.dashboard.index-items-meetorder-tomorrow')</div>
                 </div>
@@ -57,7 +57,7 @@
 
 <br>
 
-<!-- TICKET DAN ABSENSI -->
+<!-- TASK DAN ABSENSI -->
 <div class="row">
     <div class="col-md-6 col-sm-12">
         <!-- ABSENSI -->
